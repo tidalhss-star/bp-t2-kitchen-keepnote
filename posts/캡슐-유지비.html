@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>커피머신 본체값보다 캡슐값이 더 나갑니다 — 1년 유지비 계산</title>
+<meta name="description" content="하루 2잔 기준 계열별 캡슐 단가로 1년 유지비를 계산하고 본체값과 비교합니다.">
+  <link rel="canonical" href="https://kitchen.keepnote.shop/posts/캡슐-유지비.html">
+  
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <style>
+        /* CSS Reset & Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #1a1a1a;
+            --color-bg: #121212;
+            --color-text: #fafaf5;
+            --color-text-muted: #a0a095;
+            --color-accent: #366e2b;
+            --color-glass: rgba(255, 255, 255, 0.03);
+            --color-glass-border: rgba(255, 255, 255, 0.08);
+            --font-serif: 'Playfair Display', 'Noto Serif KR', serif;
+        }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            font-family: var(--font-serif);
+            line-height: 1.8;
+            letter-spacing: 0.05em;
+            overflow-x: hidden;
+        }
+
+        /* Layout & Structure */
+        .t-ico-caz5 {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header Navigation */
+        .v-img-adfh {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(18, 18, 18, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--color-glass-border);
+        }
+
+        .t-item-hzph-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .q-img-spda {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--color-text);
+            text-decoration: none;
+        }
+
+        .v-head-3tjb {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 24px;
+            height: 16px;
+            z-index: 1002;
+        }
+
+        .v-head-3tjb span {
+            display: block;
+            width: 100%;
+            height: 1px;
+            background-color: var(--color-text);
+            transition: all 0.3s ease;
+        }
+
+        /* Overlay Menu */
+        .m-side-02b7-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--color-bg);
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+
+        .m-side-02b7-overlay.active {
+            opacity: 0.98;
+            visibility: visible;
+        }
+
+        .m-side-02b7-links {
+            list-style: none;
+            text-align: center;
+        }
+
+        .m-side-02b7-links li {
+            margin: 32px 0;
+        }
+
+        .m-side-02b7-links a {
+            font-size: 2rem;
+            color: var(--color-text);
+            text-decoration: none;
+            letter-spacing: 0.1em;
+            transition: color 0.3s;
+        }
+
+        .m-side-02b7-links a:hover {
+            color: var(--color-accent);
+        }
+
+        /* Hero Section */
+        .v-side-125p {
+            padding: 180px 0 100px 0;
+            position: relative;
+        }
+
+        .v-side-125p-badge {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--color-accent);
+            margin-bottom: 24px;
+            display: block;
+        }
+
+        /* Handcrafted Indie Accent: Tilted Title & Custom Underline */
+        .k-nav-ofag-title {
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            line-height: 1.2;
+            font-weight: 400;
+            margin-bottom: 32px;
+            transform: rotate(-1.2deg);
+            display: inline-block;
+            transform-origin: left center;
+        }
+
+        .x-img-76wy-line {
+            display: block;
+            width: 100%;
+            max-width: 450px;
+            height: 2px;
+            border-bottom: 2px dashed var(--color-accent);
+            margin-top: 16px;
+        }
+
+        .v-side-125p-desc {
+            font-size: 1.15rem;
+            color: var(--color-text-muted);
+            max-width: 680px;
+            margin-top: 40px;
+        }
+
+        /* Asymmetric Layout Sections */
+        .k-card-scey {
+            padding: 80px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+
+        /* Asymmetric padding to mimic handcrafted imperfection */
+        .x-list-932g-left {
+            padding-left: 5%;
+            padding-right: 15%;
+        }
+
+        .x-list-932g-right {
+            padding-left: 15%;
+            padding-right: 5%;
+        }
+
+        .k-card-scey-title {
+            font-size: 1.8rem;
+            font-weight: 400;
+            margin-bottom: 40px;
+            color: var(--color-text);
+            position: relative;
+        }
+
+        .k-card-scey-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 1px;
+            background-color: var(--color-accent);
+            margin-top: 12px;
+        }
+
+        /* Glassmorphism Cards */
+        .m-txt-25cm-card {
+            background: var(--color-glass);
+            border: 1px solid var(--color-glass-border);
+            padding: 40px;
+            border-radius: 4px;
+            margin-bottom: 32px;
+            transition: border-color 0.3s;
+        }
+
+        .m-txt-25cm-card:hover {
+            border-color: var(--color-accent);
+        }
+
+        .k-wrap-gm74-num {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.5rem;
+            color: var(--color-accent);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .k-wrap-gm74-title {
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        /* Text Styles */
+        p {
+            margin-bottom: 24px;
+            color: var(--color-text-muted);
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        p strong {
+            color: var(--color-text);
+        }
+
+        /* Sharp Buttons */
+        .v-main-ymz5 {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--color-text);
+            border: 1px solid var(--color-text);
+            padding: 14px 28px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 4px; /* subtle as per layout rules */
+        }
+
+        .v-main-ymz5:hover {
+            background-color: var(--color-text);
+            color: var(--color-bg);
+        }
+
+        /* Table Style */
+        .r-img-5rld-wrapper {
+            overflow-x: auto;
+            margin: 40px 0;
+        }
+
+        .r-img-5rld {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .r-img-5rld th, .r-img-5rld td {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--color-glass-border);
+        }
+
+        .r-img-5rld th {
+            font-weight: 600;
+            color: var(--color-text);
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .r-img-5rld td {
+            color: var(--color-text-muted);
+        }
+
+        /* FAQ Accordion */
+        .v-card-umiw-item {
+            border-bottom: 1px solid var(--color-glass-border);
+            padding: 24px 0;
+        }
+
+        .v-card-umiw-trigger {
+            width: 100%;
+            background: none;
+            border: none;
+            text-align: left;
+            color: var(--color-text);
+            font-size: 1.15rem;
+            font-family: var(--font-serif);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .v-card-umiw-content {
+            margin-top: 16px;
+            color: var(--color-text-muted);
+            display: none;
+            padding-right: 40px;
+        }
+
+        .v-card-umiw-item.active .v-card-umiw-content {
+            display: block;
+        }
+
+        .v-card-umiw-icon {
+            transition: transform 0.3s;
+        }
+
+        .v-card-umiw-item.active .v-card-umiw-icon {
+            transform: rotate(45deg);
+        }
+
+        /* Author Block */
+        .t-body-psrd-section {
+            background: var(--color-glass);
+            border-top: 1px solid var(--color-glass-border);
+            padding: 60px 0;
+            margin-top: 80px;
+        }
+
+        .t-body-psrd-card {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        @media (max-width: 768px) {
+            .t-body-psrd-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        .t-body-psrd-avatar {
+            width: 80px;
+            height: 80px;
+            background-color: var(--color-accent);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-text);
+        }
+
+        .t-body-psrd-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--color-text);
+        }
+
+        .t-body-psrd-info p {
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        .r-side-o7qp {
+            padding: 48px 0;
+            border-top: 1px solid var(--color-glass-border);
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            letter-spacing: 0.1em;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .v-side-125p {
+                padding: 120px 0 60px 0;
+            }
+            .x-list-932g-left, .x-list-932g-right {
+                padding-left: 0;
+                padding-right: 0;
+            }
+            .k-card-scey {
+                padding: 48px 0;
+            }
+        }
+    </style>
+  <meta property="og:url" content="https://kitchen.keepnote.shop/posts/캡슐-유지비.html">
+  <meta property="og:title" content="커피머신 본체값보다 캡슐값이 더 나갑니다 — 1년 유지비 계산">
+  <meta property="og:description" content="하루 2잔 기준 계열별 캡슐 단가로 1년 유지비를 계산하고 본체값과 비교합니다.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+<style>.content-guide{max-width:760px;margin:0 auto;padding:clamp(18px,4vw,48px);text-align:left;line-height:1.75;overflow-wrap:anywhere}.content-guide h1{font-size:clamp(1.7rem,5vw,2.45rem);line-height:1.22;margin:1rem 0}.content-guide h2{font-size:clamp(1.18rem,3vw,1.52rem);margin:1.8rem 0 .65rem}.content-guide p,.content-guide li{margin:.6rem 0}.content-guide ul,.content-guide ol{padding-inline-start:1.4rem}.content-guide blockquote{border-inline-start:3px solid currentColor;padding-inline-start:1em;margin:1em 0}.guide-nav{display:flex;flex-wrap:wrap;gap:.8em;margin-bottom:1rem}.guide-nav a{text-decoration:underline;color:inherit}</style>
+<style id="bpaas-reading-nav-style">.bpaas-reading-nav,.bpaas-buying-guides{width:min(100% - 28px,72rem);margin:16px auto;padding:14px 16px;border:1px solid #d5dce1;border-radius:12px;color:#182229;background:#fbfaf7;box-sizing:border-box;font:600 15px/1.5 system-ui,sans-serif}.bpaas-reading-nav{display:flex;flex-wrap:wrap;gap:7px 18px;align-items:center}.bpaas-reading-nav a,.bpaas-buying-guides a{color:#285746!important;text-decoration:underline;text-underline-offset:.16em}.bpaas-reading-nav a:focus-visible,.bpaas-buying-guides a:focus-visible{outline:2px solid currentColor;outline-offset:4px}.bpaas-buying-guides h2{color:#182229;margin:0 0 7px;font:700 clamp(1.15rem,4vw,1.55rem)/1.25 system-ui,sans-serif}.bpaas-buying-guides ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:5px 20px;margin:0;padding-left:1.25em}.bpaas-buying-guides a{display:inline-block;padding:4px 0}.bpaas-reading-nav a{display:inline-flex;align-items:center;min-height:34px}</style><style data-post-index-reader-style="true">
+div[data-post-index-navigation="true"] { display:block !important; visibility:visible !important; position:fixed; right:16px; bottom:16px; z-index:1001; max-width:calc(100% - 32px); padding:0; text-align:right; }
+div[data-post-index-navigation="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:8px 14px; border:1px solid currentColor; border-radius:6px; background:Canvas; color:CanvasText; text-decoration:none; }
+nav.pager, nav.post-pager, nav[data-site-documents="true"] { display:flex !important; visibility:visible !important; flex-wrap:wrap; gap:12px; padding:16px 0; }
+nav.pager a, nav.post-pager a, nav[data-site-documents="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:6px 10px; color:inherit; }
+:where(main, article, .content) :where(img), :where(body) > :where(img) { max-width:100%; height:auto; }
+</style></head>
+<body>
+  <div class="container">
+    <header class="v-img-adfh">
+        <div class="t-item-hzph-container">
+            <a href="/" class="q-img-spda">Keepnote Kitchen</a>
+            <button class="v-head-3tjb" aria-label="메뉴 열기" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+    <main><nav aria-label="사이트 주요 메뉴" class="bpaas-reading-nav"><a href="/">홈</a><a href="/#guides">구매 가이드</a><a href="/posts.html">전체 글</a><a href="/contact.html">문의</a></nav><article class="content-guide">
+<h1>커피머신 본체값보다 캡슐값이 더 나갑니다 — 1년 유지비 계산</h1><p>이 글에는 쿠팡파트너스 활동의 일환으로 수수료를 제공받을 수 있는 제휴 링크가 포함돼 있습니다.</p>
+<p>본체값보다 캡슐값이 더 나갑니다. 하루 2잔이면 1년에 730개라서, 개당 단가 차이가 그대로 연간 수십만 원 차이가 됩니다. 머신을 고르기 전에 계열 단가부터 계산하세요.</p>
+<h2>1년 유지비 계산 (하루 2잔, 730개)</h2>
+<table><tr><th>계열</th><th>개당 단가</th><th>1년 캡슐값</th></tr>
+<tr><td>돌체구스토</td><td>534원 (2026-12-18 확인)</td><td>약 39만 원 (2026-12-18 확인)</td></tr>
+<tr><td>네스프레소 오리지널 호환</td><td>410~750원 (2026-12-18 확인)</td><td>약 30만~55만 원 (2026-12-18 확인)</td></tr>
+<tr><td>카누 전용</td><td>940원 (2026-12-18 확인)</td><td>약 69만 원 (2026-12-18 확인)</td></tr>
+<tr><td>버츄오 정품</td><td>850~1,400원 (2026-12-18 확인)</td><td>약 62만~102만 원 (2026-12-18 확인)</td></tr></table>
+<p>단가는 2026-10 확인 자료 기준이며 실제 판매처에서 다시 확인하세요. 계열별 호환 여부는 <a href="/posts/캡슐-호환-계열.html">캡슐 호환 글</a>에서 먼저 확인하세요.</p>
+<h2>후보 머신 가격과 비교</h2>
+<ul>
+<li><a href="https://link.coupang.com/a/jy0JGnqkdo" rel="sponsored nofollow">돌체구스토 지니오S 베이직</a> 66,180원 (2026-12-18 확인) — 본체값은 1년 캡슐값의 6분의 1 수준입니다.</li>
+<li><a href="https://link.coupang.com/a/jy0KFWFXq0" rel="sponsored nofollow">카누 바리스타 페블</a> 71,310원 (2026-12-18 확인) — 전용 캡슐 단가가 높아 유지비가 본체를 빠르게 넘습니다.</li>
+<li><a href="https://link.coupang.com/a/jy0LqFF2Xs" rel="sponsored nofollow">네스프레소 버츄오 팝 플러스</a> 89,000원 (2026-12-18 확인) — 정품 캡슐만 쓸 수 있어 단가 선택지가 없습니다.</li></ul>
+<h2>단점과 맞지 않는 경우</h2>
+<p>라떼류는 우유 캡슐까지 2개를 쓰는 경우가 있어 잔당 비용이 더 올라갑니다. 하루 1잔 이하라면 유지비 차이보다 맛 취향과 편의가 먼저입니다. 직접 사용 후기가 아니라 단가 자료와 후기 표본을 집계한 분석입니다.</p>
+</article>    <nav class="post-pager" aria-label="글 이동">
+      <a class="post-pager__next" href="캡슐-호환-계열.html">같은 네스프레소인데 캡슐이 안 들어갑니다 — 계열부터 정하세요 →</a>
+    </nav>
+    </main><script data-site-metrics>(function(){try{if(navigator.webdriver)return;var E="https://s.keepnote.shop/e",L=location,D=document,d=0;function s(t,k){try{var r="";try{r=D.referrer?new URL(D.referrer).hostname:""}catch(e){}navigator.sendBeacon(E,JSON.stringify({h:L.hostname,p:L.pathname,t:t,r:r,c:(L.search.match(/utm_campaign=([^&]*)/)||[])[1]||"",k:k||null}))}catch(e){}}function g(){if(!d){d=1;s("engaged")}}s("view");setTimeout(function(){if(D.visibilityState==="visible")g()},15000);addEventListener("scroll",function(){try{if(scrollY+innerHeight>D.documentElement.scrollHeight*.5)g()}catch(e){}},{passive:true});addEventListener("pointerdown",g,{passive:true});addEventListener("click",function(e){try{var a=e.target.closest("a[href]");if(!a)return;var u=String(a.href),m=/^(tel|sms|mailto):/i.exec(u),k=m?m[1].toLowerCase():"";if(k==="mailto")k="mail";if(!k&&/^https?:\/\/(t\.me|telegram\.me|open\.kakao\.com|pf\.kakao\.com|wa\.me|line\.me|m\.me)(\/|$)/i.test(u))k="messenger";if(k)s("lead",k)}catch(x){}},true);addEventListener("submit",function(){s("lead","form")},true)}catch(e){}})();</script>
+</body></html>
