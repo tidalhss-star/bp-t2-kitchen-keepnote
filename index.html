@@ -503,8 +503,14 @@
       ]
     }
     </script>
-<style id="bpaas-reading-nav-style">.bpaas-reading-nav,.bpaas-buying-guides{width:min(100% - 28px,72rem);margin:16px auto;padding:14px 16px;border:1px solid #d5dce1;border-radius:12px;color:#182229;background:#fbfaf7;box-sizing:border-box;font:600 15px/1.5 system-ui,sans-serif}.bpaas-reading-nav{display:flex;flex-wrap:wrap;gap:7px 18px;align-items:center}.bpaas-reading-nav a,.bpaas-buying-guides a{color:#285746!important;text-decoration:underline;text-underline-offset:.16em}.bpaas-reading-nav a:focus-visible,.bpaas-buying-guides a:focus-visible{outline:2px solid currentColor;outline-offset:4px}.bpaas-buying-guides h2{color:#182229;margin:0 0 7px;font:700 clamp(1.15rem,4vw,1.55rem)/1.25 system-ui,sans-serif}.bpaas-buying-guides ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:5px 20px;margin:0;padding-left:1.25em}.bpaas-buying-guides a{display:inline-block;padding:4px 0}.bpaas-reading-nav a{display:inline-flex;align-items:center;min-height:34px}</style></head>
-<body class="m-main-la5o">
+<style id="bpaas-reading-nav-style">.bpaas-reading-nav,.bpaas-buying-guides{width:min(100% - 28px,72rem);margin:16px auto;padding:14px 16px;border:1px solid #d5dce1;border-radius:12px;color:#182229;background:#fbfaf7;box-sizing:border-box;font:600 15px/1.5 system-ui,sans-serif}.bpaas-reading-nav{display:flex;flex-wrap:wrap;gap:7px 18px;align-items:center}.bpaas-reading-nav a,.bpaas-buying-guides a{color:#285746!important;text-decoration:underline;text-underline-offset:.16em}.bpaas-reading-nav a:focus-visible,.bpaas-buying-guides a:focus-visible{outline:2px solid currentColor;outline-offset:4px}.bpaas-buying-guides h2{color:#182229;margin:0 0 7px;font:700 clamp(1.15rem,4vw,1.55rem)/1.25 system-ui,sans-serif}.bpaas-buying-guides ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:5px 20px;margin:0;padding-left:1.25em}.bpaas-buying-guides a{display:inline-block;padding:4px 0}.bpaas-reading-nav a{display:inline-flex;align-items:center;min-height:34px}</style><style data-post-index-reader-style="true">
+div[data-post-index-navigation="true"] { display:block !important; visibility:visible !important; position:fixed; right:16px; bottom:16px; z-index:1001; max-width:calc(100% - 32px); padding:0; text-align:right; }
+div[data-post-index-navigation="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:8px 14px; border:1px solid currentColor; border-radius:6px; background:Canvas; color:CanvasText; text-decoration:none; }
+nav.pager, nav.post-pager, nav[data-site-documents="true"] { display:flex !important; visibility:visible !important; flex-wrap:wrap; gap:12px; padding:16px 0; }
+nav.pager a, nav.post-pager a, nav[data-site-documents="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:6px 10px; color:inherit; }
+:where(main, article, .content) :where(img), :where(body) > :where(img) { max-width:100%; height:auto; }
+</style></head>
+<body class="m-main-la5o"><div data-post-index-navigation="true" aria-label="글 목록 안내"><a href="posts.html">글 목록</a></div>
 
     <!-- Header & Navigation -->
     <header class="v-img-adfh">
@@ -801,5 +807,6 @@
             });
         });
     </script>
+<script data-site-metrics>(function(){try{if(navigator.webdriver)return;var E="https://s.keepnote.shop/e",L=location,D=document,d=0;function s(t,k){try{var r="";try{r=D.referrer?new URL(D.referrer).hostname:""}catch(e){}navigator.sendBeacon(E,JSON.stringify({h:L.hostname,p:L.pathname,t:t,r:r,c:(L.search.match(/utm_campaign=([^&]*)/)||[])[1]||"",k:k||null}))}catch(e){}}function g(){if(!d){d=1;s("engaged")}}s("view");setTimeout(function(){if(D.visibilityState==="visible")g()},15000);addEventListener("scroll",function(){try{if(scrollY+innerHeight>D.documentElement.scrollHeight*.5)g()}catch(e){}},{passive:true});addEventListener("pointerdown",g,{passive:true});addEventListener("click",function(e){try{var a=e.target.closest("a[href]");if(!a)return;var u=String(a.href),m=/^(tel|sms|mailto):/i.exec(u),k=m?m[1].toLowerCase():"";if(k==="mailto")k="mail";if(!k&&/^https?:\/\/(t\.me|telegram\.me|open\.kakao\.com|pf\.kakao\.com|wa\.me|line\.me|m\.me)(\/|$)/i.test(u))k="messenger";if(k)s("lead",k)}catch(x){}},true);addEventListener("submit",function(){s("lead","form")},true)}catch(e){}})();</script>
 </body>
 </html>

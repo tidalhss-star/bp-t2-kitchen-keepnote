@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>같은 네스프레소인데 캡슐이 안 들어갑니다 — 계열부터 정하세요</title>
+<meta name="description" content="네스프레소 오리지널과 버츄오는 캡슐 규격이 달라 서로 호환되지 않습니다. 돌체구스토·카누까지 계열별 호환 범위와 개당 단가, 후기에서 본 단점을 정리했습니다.">
+  <link rel="canonical" href="https://kitchen.keepnote.shop/posts/캡슐-호환-계열.html">
+  
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <style>
+        /* CSS Reset & Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #1a1a1a;
+            --color-bg: #121212;
+            --color-text: #fafaf5;
+            --color-text-muted: #a0a095;
+            --color-accent: #366e2b;
+            --color-glass: rgba(255, 255, 255, 0.03);
+            --color-glass-border: rgba(255, 255, 255, 0.08);
+            --font-serif: 'Playfair Display', 'Noto Serif KR', serif;
+        }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            font-family: var(--font-serif);
+            line-height: 1.8;
+            letter-spacing: 0.05em;
+            overflow-x: hidden;
+        }
+
+        /* Layout & Structure */
+        .t-ico-caz5 {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header Navigation */
+        .v-img-adfh {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(18, 18, 18, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--color-glass-border);
+        }
+
+        .t-item-hzph-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .q-img-spda {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--color-text);
+            text-decoration: none;
+        }
+
+        .v-head-3tjb {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 24px;
+            height: 16px;
+            z-index: 1002;
+        }
+
+        .v-head-3tjb span {
+            display: block;
+            width: 100%;
+            height: 1px;
+            background-color: var(--color-text);
+            transition: all 0.3s ease;
+        }
+
+        /* Overlay Menu */
+        .m-side-02b7-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--color-bg);
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+
+        .m-side-02b7-overlay.active {
+            opacity: 0.98;
+            visibility: visible;
+        }
+
+        .m-side-02b7-links {
+            list-style: none;
+            text-align: center;
+        }
+
+        .m-side-02b7-links li {
+            margin: 32px 0;
+        }
+
+        .m-side-02b7-links a {
+            font-size: 2rem;
+            color: var(--color-text);
+            text-decoration: none;
+            letter-spacing: 0.1em;
+            transition: color 0.3s;
+        }
+
+        .m-side-02b7-links a:hover {
+            color: var(--color-accent);
+        }
+
+        /* Hero Section */
+        .v-side-125p {
+            padding: 180px 0 100px 0;
+            position: relative;
+        }
+
+        .v-side-125p-badge {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--color-accent);
+            margin-bottom: 24px;
+            display: block;
+        }
+
+        /* Handcrafted Indie Accent: Tilted Title & Custom Underline */
+        .k-nav-ofag-title {
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            line-height: 1.2;
+            font-weight: 400;
+            margin-bottom: 32px;
+            transform: rotate(-1.2deg);
+            display: inline-block;
+            transform-origin: left center;
+        }
+
+        .x-img-76wy-line {
+            display: block;
+            width: 100%;
+            max-width: 450px;
+            height: 2px;
+            border-bottom: 2px dashed var(--color-accent);
+            margin-top: 16px;
+        }
+
+        .v-side-125p-desc {
+            font-size: 1.15rem;
+            color: var(--color-text-muted);
+            max-width: 680px;
+            margin-top: 40px;
+        }
+
+        /* Asymmetric Layout Sections */
+        .k-card-scey {
+            padding: 80px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+
+        /* Asymmetric padding to mimic handcrafted imperfection */
+        .x-list-932g-left {
+            padding-left: 5%;
+            padding-right: 15%;
+        }
+
+        .x-list-932g-right {
+            padding-left: 15%;
+            padding-right: 5%;
+        }
+
+        .k-card-scey-title {
+            font-size: 1.8rem;
+            font-weight: 400;
+            margin-bottom: 40px;
+            color: var(--color-text);
+            position: relative;
+        }
+
+        .k-card-scey-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 1px;
+            background-color: var(--color-accent);
+            margin-top: 12px;
+        }
+
+        /* Glassmorphism Cards */
+        .m-txt-25cm-card {
+            background: var(--color-glass);
+            border: 1px solid var(--color-glass-border);
+            padding: 40px;
+            border-radius: 4px;
+            margin-bottom: 32px;
+            transition: border-color 0.3s;
+        }
+
+        .m-txt-25cm-card:hover {
+            border-color: var(--color-accent);
+        }
+
+        .k-wrap-gm74-num {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.5rem;
+            color: var(--color-accent);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .k-wrap-gm74-title {
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        /* Text Styles */
+        p {
+            margin-bottom: 24px;
+            color: var(--color-text-muted);
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        p strong {
+            color: var(--color-text);
+        }
+
+        /* Sharp Buttons */
+        .v-main-ymz5 {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--color-text);
+            border: 1px solid var(--color-text);
+            padding: 14px 28px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 4px; /* subtle as per layout rules */
+        }
+
+        .v-main-ymz5:hover {
+            background-color: var(--color-text);
+            color: var(--color-bg);
+        }
+
+        /* Table Style */
+        .r-img-5rld-wrapper {
+            overflow-x: auto;
+            margin: 40px 0;
+        }
+
+        .r-img-5rld {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .r-img-5rld th, .r-img-5rld td {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--color-glass-border);
+        }
+
+        .r-img-5rld th {
+            font-weight: 600;
+            color: var(--color-text);
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .r-img-5rld td {
+            color: var(--color-text-muted);
+        }
+
+        /* FAQ Accordion */
+        .v-card-umiw-item {
+            border-bottom: 1px solid var(--color-glass-border);
+            padding: 24px 0;
+        }
+
+        .v-card-umiw-trigger {
+            width: 100%;
+            background: none;
+            border: none;
+            text-align: left;
+            color: var(--color-text);
+            font-size: 1.15rem;
+            font-family: var(--font-serif);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .v-card-umiw-content {
+            margin-top: 16px;
+            color: var(--color-text-muted);
+            display: none;
+            padding-right: 40px;
+        }
+
+        .v-card-umiw-item.active .v-card-umiw-content {
+            display: block;
+        }
+
+        .v-card-umiw-icon {
+            transition: transform 0.3s;
+        }
+
+        .v-card-umiw-item.active .v-card-umiw-icon {
+            transform: rotate(45deg);
+        }
+
+        /* Author Block */
+        .t-body-psrd-section {
+            background: var(--color-glass);
+            border-top: 1px solid var(--color-glass-border);
+            padding: 60px 0;
+            margin-top: 80px;
+        }
+
+        .t-body-psrd-card {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        @media (max-width: 768px) {
+            .t-body-psrd-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        .t-body-psrd-avatar {
+            width: 80px;
+            height: 80px;
+            background-color: var(--color-accent);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-text);
+        }
+
+        .t-body-psrd-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--color-text);
+        }
+
+        .t-body-psrd-info p {
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        .r-side-o7qp {
+            padding: 48px 0;
+            border-top: 1px solid var(--color-glass-border);
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            letter-spacing: 0.1em;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .v-side-125p {
+                padding: 120px 0 60px 0;
+            }
+            .x-list-932g-left, .x-list-932g-right {
+                padding-left: 0;
+                padding-right: 0;
+            }
+            .k-card-scey {
+                padding: 48px 0;
+            }
+        }
+    </style>
+  <meta property="og:url" content="https://kitchen.keepnote.shop/posts/캡슐-호환-계열.html">
+  <meta property="og:title" content="같은 네스프레소인데 캡슐이 안 들어갑니다 — 계열부터 정하세요">
+  <meta property="og:description" content="네스프레소 오리지널과 버츄오는 캡슐 규격이 달라 서로 호환되지 않습니다. 돌체구스토·카누까지 계열별 호환 범위와 개당 단가, 후기에서 본 단점을 정리했습니다.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+<style>.content-guide{max-width:760px;margin:0 auto;padding:clamp(18px,4vw,48px);text-align:left;line-height:1.75;overflow-wrap:anywhere}.content-guide h1{font-size:clamp(1.7rem,5vw,2.45rem);line-height:1.22;margin:1rem 0}.content-guide h2{font-size:clamp(1.18rem,3vw,1.52rem);margin:1.8rem 0 .65rem}.content-guide p,.content-guide li{margin:.6rem 0}.content-guide ul,.content-guide ol{padding-inline-start:1.4rem}.content-guide blockquote{border-inline-start:3px solid currentColor;padding-inline-start:1em;margin:1em 0}.guide-nav{display:flex;flex-wrap:wrap;gap:.8em;margin-bottom:1rem}.guide-nav a{text-decoration:underline;color:inherit}</style>
+<style id="bpaas-reading-nav-style">.bpaas-reading-nav,.bpaas-buying-guides{width:min(100% - 28px,72rem);margin:16px auto;padding:14px 16px;border:1px solid #d5dce1;border-radius:12px;color:#182229;background:#fbfaf7;box-sizing:border-box;font:600 15px/1.5 system-ui,sans-serif}.bpaas-reading-nav{display:flex;flex-wrap:wrap;gap:7px 18px;align-items:center}.bpaas-reading-nav a,.bpaas-buying-guides a{color:#285746!important;text-decoration:underline;text-underline-offset:.16em}.bpaas-reading-nav a:focus-visible,.bpaas-buying-guides a:focus-visible{outline:2px solid currentColor;outline-offset:4px}.bpaas-buying-guides h2{color:#182229;margin:0 0 7px;font:700 clamp(1.15rem,4vw,1.55rem)/1.25 system-ui,sans-serif}.bpaas-buying-guides ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:5px 20px;margin:0;padding-left:1.25em}.bpaas-buying-guides a{display:inline-block;padding:4px 0}.bpaas-reading-nav a{display:inline-flex;align-items:center;min-height:34px}</style><style data-post-index-reader-style="true">
+div[data-post-index-navigation="true"] { display:block !important; visibility:visible !important; position:fixed; right:16px; bottom:16px; z-index:1001; max-width:calc(100% - 32px); padding:0; text-align:right; }
+div[data-post-index-navigation="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:8px 14px; border:1px solid currentColor; border-radius:6px; background:Canvas; color:CanvasText; text-decoration:none; }
+nav.pager, nav.post-pager, nav[data-site-documents="true"] { display:flex !important; visibility:visible !important; flex-wrap:wrap; gap:12px; padding:16px 0; }
+nav.pager a, nav.post-pager a, nav[data-site-documents="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:6px 10px; color:inherit; }
+:where(main, article, .content) :where(img), :where(body) > :where(img) { max-width:100%; height:auto; }
+</style></head>
+<body>
+  <div class="container">
+    <header class="v-img-adfh">
+        <div class="t-item-hzph-container">
+            <a href="/" class="q-img-spda">Keepnote Kitchen</a>
+            <button class="v-head-3tjb" aria-label="메뉴 열기" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+    <main><nav aria-label="사이트 주요 메뉴" class="bpaas-reading-nav"><a href="/">홈</a><a href="/#guides">구매 가이드</a><a href="/posts.html">전체 글</a><a href="/contact.html">문의</a></nav><article class="content-guide"><nav class="guide-nav" aria-label="페이지 탐색"><a href="/">홈</a></nav>
+<h1>같은 네스프레소인데 캡슐이 안 들어갑니다 — 계열부터 정하세요</h1>
+<p class="affiliate-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+<p>같은 네스프레소인데 캡슐이 안 들어갑니다. 오리지널과 버츄오는 규격이 완전히 달라서, 머신을 사는 순간 쓸 수 있는 캡슐 계열이 고정됩니다. 본체 가격보다 캡슐 계열을 먼저 정해야 하는 이유입니다.</p>
+<h2>계열별 호환 범위</h2>
+<table><thead><tr><th>계열</th><th>쓸 수 있는 캡슐</th><th>개당 단가 (2026-12-18 재확인 필요, 2026-10 확인 자료)</th></tr></thead><tbody>
+<tr><td>네스프레소 오리지널</td><td>정품 + 타사 호환 다수</td><td>약 410~750원 (2026-12-18 확인)</td></tr>
+<tr><td>네스프레소 버츄오</td><td>버츄오 전용 정품만</td><td>약 850~1,400원 (2026-12-18 확인)</td></tr>
+<tr><td>돌체구스토</td><td>정품 + 일부 호환</td><td>약 534원부터 (2026-12-18 확인)</td></tr>
+<tr><td>카누 바리스타</td><td>카누 전용만</td><td>약 940원 (2026-12-18 확인)</td></tr>
+</tbody></table>
+<p>개당 단가는 2026-10-22 확인 자료 기준, 가격 확인일 2026-12-18이며 판매처와 프로모션에 따라 달라질 수 있습니다. 버츄오는 캡슐 바코드를 읽어 추출량을 맞추는 구조라 타사 호환 캡슐이 사실상 없습니다. 카누는 전용 캡슐 외에 네스프레소 호환·돌체구스토 호환 라인을 따로 팔아서, 상품명의 호환 기종 표기를 꼭 확인해야 합니다.</p>
+<h2>하루 한 잔이면 유지비가 얼마나 차이 나나</h2>
+<p>한 달 30잔 기준 돌체구스토 약 1.6만 원, 버츄오 약 2.6만~4.2만 원입니다. 라떼·핫초코까지 마시면 돌체구스토, 큰 컵을 캡슐 하나로 끝내고 싶으면 버츄오, 유지비를 낮추고 싶으면 호환 캡슐이 많은 계열이 맞습니다. (2026-12-18 확인)</p>
+<h2>후보 3종과 후기에서 본 단점</h2>
+<p>쿠팡 상품평 낮은 평점 20개를 표본으로 읽은 결과입니다(2026-12-18 집계). 직접 사용 후기가 아니라 후기 분석입니다.</p>
+<ul>
+<li>돌체구스토 지니오S 베이직 66,180원(2026-12-18 확인): 사용흔적·반품 의심 5건, 배송·응대 불만 5건. 실질 단점은 누수 2건, 작동불량 3건입니다. <a href="https://link.coupang.com/a/jy0JGnqkdo" rel="nofollow sponsored noopener">쿠팡에서 보기</a></li>
+<li>카누 바리스타 페블 71,310원: 낮은 평점 20개 중 8개가 본문 없는 평가였습니다. 타사 캡슐을 쓸 수 없다는 점이 구조적 단점입니다. <a href="https://link.coupang.com/a/jy0KFWFXq0" rel="nofollow sponsored noopener">쿠팡에서 보기</a> (가격 2026-12-18 확인)</li>
+<li>네스프레소 버츄오 팝 플러스 89,000원: 레버 뻑뻑함 3건, 전용 캡슐값 부담이 언급됐습니다. <a href="https://link.coupang.com/a/jy0LqFF2Xs" rel="nofollow sponsored noopener">쿠팡에서 보기</a> (가격 2026-12-18 확인)</li>
+</ul>
+<h2>사기 전 확인</h2>
+<p>마실 메뉴, 하루 잔 수, 캡슐 구매처를 먼저 정하세요. 그다음 본체를 고르면 됩니다. 관련 글: <a href="/posts/커피머신-정수필터-호환.html">커피머신 정수필터 호환 확인</a>, <a href="/posts.html">전체 글</a></p>
+</article>    <nav class="post-pager" aria-label="글 이동">
+      <a class="post-pager__next" href="커피머신-정수필터-호환.html">커피머신 정수필터: 카트리지와 헤드 모델명으로 호환 확인 →</a>
+    </nav>
+    </main>
+  </div>
+<script data-site-metrics>(function(){try{if(navigator.webdriver)return;var E="https://s.keepnote.shop/e",L=location,D=document,d=0;function s(t,k){try{var r="";try{r=D.referrer?new URL(D.referrer).hostname:""}catch(e){}navigator.sendBeacon(E,JSON.stringify({h:L.hostname,p:L.pathname,t:t,r:r,c:(L.search.match(/utm_campaign=([^&]*)/)||[])[1]||"",k:k||null}))}catch(e){}}function g(){if(!d){d=1;s("engaged")}}s("view");setTimeout(function(){if(D.visibilityState==="visible")g()},15000);addEventListener("scroll",function(){try{if(scrollY+innerHeight>D.documentElement.scrollHeight*.5)g()}catch(e){}},{passive:true});addEventListener("pointerdown",g,{passive:true});addEventListener("click",function(e){try{var a=e.target.closest("a[href]");if(!a)return;var u=String(a.href),m=/^(tel|sms|mailto):/i.exec(u),k=m?m[1].toLowerCase():"";if(k==="mailto")k="mail";if(!k&&/^https?:\/\/(t\.me|telegram\.me|open\.kakao\.com|pf\.kakao\.com|wa\.me|line\.me|m\.me)(\/|$)/i.test(u))k="messenger";if(k)s("lead",k)}catch(x){}},true);addEventListener("submit",function(){s("lead","form")},true)}catch(e){}})();</script>
+</body>
+</html>
